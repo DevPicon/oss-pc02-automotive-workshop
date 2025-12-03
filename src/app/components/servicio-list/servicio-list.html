@@ -1,0 +1,55 @@
+<div class="container">
+  <div class="header">
+    <h2>Servicios de Mantenimiento</h2>
+    <button class="btn-nuevo" (click)="nuevoServicio()">+ Nuevo Servicio</button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Descripción</th>
+          <th>Precio Base</th>
+          <th>Kilometraje</th>
+          <th>Fecha Programada</th>
+          <th>Placa</th>
+          <th>Descuento</th>
+          <th>IGV (18%)</th>
+          <th>Total</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (serviciosCalculados().length === 0) {
+          <tr>
+            <td colspan="10" class="no-data">No hay servicios registrados</td>
+          </tr>
+        }
+        @for (servicio of serviciosCalculados(); track servicio.codigoServicio) {
+          <tr>
+            <td>{{ servicio.codigoServicio }}</td>
+            <td>{{ servicio.descripcionServicio }}</td>
+            <td>S/ {{ servicio.precioBase.toFixed(2) }}</td>
+            <td>{{ servicio.kilometrajeVehiculo.toLocaleString() }} km</td>
+            <td>{{ servicio.fechaProgramada | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ servicio.placaVehiculo }}</td>
+            <td>
+              @if (servicio.descuento > 0) {
+                <span class="descuento">-S/ {{ servicio.descuento.toFixed(2) }}</span>
+              } @else {
+                <span>-</span>
+              }
+            </td>
+            <td class="igv">S/ {{ servicio.igv.toFixed(2) }}</td>
+            <td class="total">S/ {{ servicio.total.toFixed(2) }}</td>
+            <td class="acciones">
+              <button class="btn-editar" (click)="editarServicio(servicio.codigoServicio)">Editar</button>
+              <button class="btn-eliminar" (click)="eliminarServicio(servicio.codigoServicio)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
